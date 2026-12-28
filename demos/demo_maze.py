@@ -2,7 +2,7 @@
 """
 Solve a maze with the same search that finds paths across surfaces; all it needs is where the open cells are, and which are next to each other.
 
-Run it with `uv run demos/demo_maze.py`; the picture is saved next to it. To make the one in `gallery/`, set `SAVE_TO_GALLERY` first.
+Run it with `uv run demos/demo_maze.py`; the picture is saved next to it.
 """
 
 ##
@@ -28,9 +28,8 @@ from geodesics.paths import find_shortest_path
 ## === GLOBAL PARAMS
 ##
 
-SAVE_TO_GALLERY: bool = False
-OUTPUT_DIR: Path = Path(__file__).parent.parent / "gallery" if SAVE_TO_GALLERY else Path(__file__).parent
-DOTS_PER_INCH: int = 200 if SAVE_TO_GALLERY else 100
+OUTPUT_DIR: Path = Path(__file__).parent
+DOTS_PER_INCH: int = 100
 ## rooms are separated by walls that are as thick as a room
 NUM_ROOMS_X: int = 16
 NUM_ROOMS_Y: int = 10

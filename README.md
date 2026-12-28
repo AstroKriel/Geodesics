@@ -2,6 +2,13 @@
 
 The shortest path between two points on a curved surface is called a geodesic, and only simple surfaces, such as a sphere, have a formula for it. This project finds the path for any surface that you can write as a function `f(x, y, z) = 0`: it covers the surface with a mesh of triangles, using marching cubes, and then searches for the shortest way along the edges with A*. The function has to be known exactly, so a surface that is only given as a set of points is out of scope.
 
+A path across Goursat's tangle (left), and across a gyroid (right), from the blue point to the red one:
+
+<p align="center">
+  <a href="./gallery/geodesic-surface=goursat_tangle.png"><img src="./gallery/geodesic-surface=goursat_tangle.png" width="49%" alt="Goursat's tangle with the edges of its mesh, and the shortest path between two of its corners"></a>
+  <a href="./gallery/geodesic-surface=gyroid.png"><img src="./gallery/geodesic-surface=gyroid.png" width="49%" alt="Part of a gyroid with the edges of its mesh, and the shortest path between two of its tips"></a>
+</p>
+
 ---
 
 ## Getting set up
@@ -102,7 +109,11 @@ box_without_ball_fn = shape_operators.cut_shape(
 )
 ```
 
-`demos/demo_shape_operations.py` shows five combinations.
+`demos/demo_shape_operations.py` shows a box, a ball, and three combinations of them:
+
+<p align="center">
+  <img src="./gallery/shape_operations.png" width="100%" alt="A box, a ball, a box with a ball cut out, a turned box on a ball, and the part of a box inside two balls">
+</p>
 
 ### Searching something other than a surface
 
@@ -134,6 +145,7 @@ Geodesics/
 │   ├── paths/  # A*, and geodesics on a mesh
 │   └── drawing/  # turns a mesh and a path into a scene for hlidskjalf
 ├── demos/  # scripts that show what the project does
+├── gallery/  # the figures above
 ├── utests/  # unit tests
 └── vtests/  # validation tests
 ```
