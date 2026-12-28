@@ -1,16 +1,61 @@
 [project]
 name = "geodesics"
-version = "0.1.0"
-description = "trace geodesics on manifolds using numerical search algorithms"
+version = "0.2.0"
+description = "Find the shortest path between two points on a surface."
 readme = "README.md"
-requires-python = ">=3.10"
+authors = [{ name = "Neco Kriel", email = "necokriel@gmail.com" }]
+requires-python = ">=3.11"
 dependencies = [
-    "matplotlib>=3.10.1",
-    "numpy>=2.2.4",
-    "pyvista>=0.45.0",
-    "scikit-image>=0.25.2",
+  "hlidskjalf",
+  "numba>=0.68.1",
+  "numpy>=2.2",
+  "scikit-image>=0.25.2",
 ]
+
+## personal libraries are pinned to a commit until their first tagged release
+[tool.uv.sources]
+hlidskjalf = { git = "https://github.com/AstroKriel/SceneRenderer.git", rev = "c08146fd522291f93ae2f28504bbee8fbdffad62" }
+huginn = { git = "https://github.com/AstroKriel/TerminalInterface.git", rev = "03b5b1a4bbee4771d985cd5d5de55309b5e18615" }
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build]
+sources = ["src"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/geodesics"]
+
+[dependency-groups]
+dev = [
+  "basedpyright>=1.0",
+  "hlidskjalf[interactive]",
+  "huginn",
+  "matplotlib>=3.10",
+  "pytest>=9.0.2",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["utests"]
+
+[tool.pyright]
+include = ["src", "demos", "utests", "vtests"]
+extraPaths = ["src"]
+
+## --- rules to enforce
+reportMissingImports = true
+reportMissingTypeStubs = false  # third-party packages rarely ship stubs
+
+## --- rules to suppress
+reportExplicitAny = "none"  # compiled loops take shapes and tables of any kind
+reportAny = "none"  # cascade from numpy reductions, which return Any
+reportUnknownMemberType = "none"  # cascade from untyped matplotlib members
+reportUnknownVariableType = "none"  # cascade from scikit-image, which has no types
+reportUnknownArgumentType = "none"  # the same
+reportUnusedCallResult = "none"  # matplotlib calls are made for their side effects
+reportImplicitStringConcatenation = "none"  # valid style for long error messages
+reportImplicitOverride = "none"  # too verbose to require @override on every override
+reportUninitializedInstanceVariable = "none"  # false positive: pyright misses variables set in setUp()
+reportUnannotatedClassAttribute = "none"  # the attributes set in setUp() say what they are
