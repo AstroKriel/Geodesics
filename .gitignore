@@ -1,3 +1,25 @@
-.DS_Store
-**/__pycache__
-**.png
+# python
+__pycache__/
+*.py[codz]
+*.egg-info/
+dist/
+build/
+
+# virtual environments
+.venv
+venv/
+env/
+.env
+.envrc
+
+# tools
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# outputs
+figures/
+
+# what the demos save next to themselves; the best versions are kept in `gallery/`
+demos/*.png
+demos/*.gif
