@@ -49,7 +49,7 @@ def create_shape_surface(
     """Create the part of a surface that lies in `bounds`, to be drawn by `hlidskjalf`."""
     shape_types.ensure_shape_fn_is_compiled(shape_fn)
     return Surface(
-        distance_fn=_estimate_distances.create_sheet_distance_fn(
+        signed_distance_fn=_estimate_distances.create_sheet_distance_fn(
             shape_fn,
             bounds=bounds,
         ),
@@ -68,7 +68,7 @@ def create_mesh_surface(
     """Create the part of a surface that a mesh covers, with the edges of the mesh drawn on it; `mesh` must be made from `shape_fn`."""
     shape_types.ensure_shape_fn_is_compiled(shape_fn)
     return Surface(
-        distance_fn=_estimate_distances.create_sheet_distance_fn(
+        signed_distance_fn=_estimate_distances.create_sheet_distance_fn(
             shape_fn,
             bounds=mesh.bounds,
         ),
@@ -98,8 +98,8 @@ def create_path_surface(
     furthest_distance = float(numpy.max(numpy.linalg.norm(points - center, axis=1)))
     center_x, center_y, center_z = center.tolist()
     return Surface(
-        distance_fn=_estimate_distances.compute_tube_distance,
-        distance_params=(points, radius),
+        signed_distance_fn=_estimate_distances.compute_tube_distance,
+        signed_distance_params=(points, radius),
         bounds=Ball(
             center=(center_x, center_y, center_z),
             radius=1.01 * (furthest_distance + radius),

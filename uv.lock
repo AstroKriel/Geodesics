@@ -299,7 +299,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "hlidskjalf", git = "https://github.com/AstroKriel/SceneRenderer.git?rev=c08146fd522291f93ae2f28504bbee8fbdffad62" },
+    { name = "hlidskjalf", git = "https://github.com/AstroKriel/SceneRenderer.git?rev=49b36a2aa08870f4f5135d1a13fd211541774a25" },
     { name = "numba", specifier = ">=0.68.1" },
     { name = "numpy", specifier = ">=2.2" },
     { name = "scikit-image", specifier = ">=0.25.2" },
@@ -308,7 +308,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "basedpyright", specifier = ">=1.0" },
-    { name = "hlidskjalf", extras = ["interactive"], git = "https://github.com/AstroKriel/SceneRenderer.git?rev=c08146fd522291f93ae2f28504bbee8fbdffad62" },
+    { name = "hlidskjalf", extras = ["interactive"], git = "https://github.com/AstroKriel/SceneRenderer.git?rev=49b36a2aa08870f4f5135d1a13fd211541774a25" },
     { name = "huginn", git = "https://github.com/AstroKriel/TerminalInterface.git?rev=03b5b1a4bbee4771d985cd5d5de55309b5e18615" },
     { name = "matplotlib", specifier = ">=3.10" },
     { name = "pytest", specifier = ">=9.0.2" },
@@ -317,7 +317,7 @@ dev = [
 [[package]]
 name = "hlidskjalf"
 version = "0.1.0"
-source = { git = "https://github.com/AstroKriel/SceneRenderer.git?rev=c08146fd522291f93ae2f28504bbee8fbdffad62#c08146fd522291f93ae2f28504bbee8fbdffad62" }
+source = { git = "https://github.com/AstroKriel/SceneRenderer.git?rev=49b36a2aa08870f4f5135d1a13fd211541774a25#49b36a2aa08870f4f5135d1a13fd211541774a25" }
 dependencies = [
     { name = "matplotlib" },
     { name = "numba" },
