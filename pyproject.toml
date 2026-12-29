@@ -12,7 +12,6 @@ dependencies = [
   "scikit-image>=0.25.2",
 ]
 
-## personal libraries are pinned to a commit until their first tagged release
 [tool.uv.sources]
 hlidskjalf = { git = "https://github.com/AstroKriel/SceneRenderer.git", rev = "49b36a2aa08870f4f5135d1a13fd211541774a25" }
 huginn = { git = "https://github.com/AstroKriel/TerminalInterface.git", rev = "03b5b1a4bbee4771d985cd5d5de55309b5e18615" }
