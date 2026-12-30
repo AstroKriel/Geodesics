@@ -33,7 +33,7 @@ START_MATERIAL: Material = Material(color=(0.12, 0.35, 0.95))
 END_MATERIAL: Material = Material(color=(0.92, 0.16, 0.12))
 ## stricter than the default of `SurfaceScene`, which keeps sharp edges clean when the camera is far away
 HIT_TOLERANCE: float = 1e-4
-LIGHTING: Lighting = Lighting(ambient=0.6)
+LIGHTING: Lighting = Lighting(ambient_brightness=0.6)
 BACKDROP: Backdrop = Backdrop(
     zenith_color=(0.62, 0.74, 0.90),
     horizon_color=(0.97, 0.98, 1.00),
@@ -61,7 +61,7 @@ def create_geodesic_scene(
         Must be made from `shape_fn`.
 
     - `light_azimuth`, `light_elevation`:
-        Where the light shines from, in radians; they mean the same as those of `OrbitCamera`.
+        Where the light shines from, in radians; they mean the same as those of `OrbitalCamera`.
     """
     cell_width = sum(mesh.cell_widths) / 3.0
     mesh_surface = create_surfaces.create_mesh_surface(
@@ -92,7 +92,7 @@ def create_geodesic_scene(
                 azimuth=light_azimuth,
                 elevation=light_elevation,
                 distance=2.0 * math.dist(mesh.bounds.lower_corner, mesh.bounds.upper_corner),
-                target=mesh_surface.bounds.center,
+                target=mesh_surface.bounding_ball.center,
             ),
         ],
         lighting=LIGHTING,
