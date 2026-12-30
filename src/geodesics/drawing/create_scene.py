@@ -61,7 +61,7 @@ def create_geodesic_scene(
         Must be made from `shape_fn`.
 
     - `light_azimuth`, `light_elevation`:
-        Where the light shines from, in radians; they mean the same as those of `OrbitCamera`.
+        Where the light shines from, in radians; they mean the same as those of `OrbitalCamera`.
     """
     cell_width = sum(mesh.cell_widths) / 3.0
     mesh_surface = create_surfaces.create_mesh_surface(

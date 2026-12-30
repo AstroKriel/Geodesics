@@ -13,7 +13,7 @@ Run it with `uv run demos/demo_shape_operations.py`; `VIEW` chooses between a wi
 from pathlib import Path
 
 ## personal
-from hlidskjalf.scene_types import Box, OrbitCamera
+from hlidskjalf.scene_types import Box, OrbitalCamera
 from hlidskjalf.scenes.surfaces.light_types import LightSource
 from hlidskjalf.scenes.surfaces.surface_scene import SurfaceScene
 from hlidskjalf.scenes.surfaces.surface_types import Surface
@@ -39,7 +39,7 @@ OUTPUT_DIR: Path = Path(__file__).parent.parent / "gallery" if SAVE_TO_GALLERY e
 NUM_PIXELS_X: int = 1500 if SAVE_TO_GALLERY else 750
 NUM_PASSES: int = 8 if SAVE_TO_GALLERY else 2
 SHAPE_SPACING: float = 3.6
-CAMERA: OrbitCamera = OrbitCamera(
+ORBITAL_CAMERA: OrbitalCamera = OrbitalCamera(
     target=(0.0, 0.0, 0.8),
     distance=30.0,
     azimuth=0.15,
@@ -136,7 +136,7 @@ def main() -> None:
     manage_log.log_task(f"showing combined shapes; view: {VIEW.value}")
     choose_view.show_scene(
         create_row_scene(),
-        camera=CAMERA,
+        orbital_camera=ORBITAL_CAMERA,
         view=VIEW,
         output_dir=OUTPUT_DIR,
         scene_name="shape_operations",

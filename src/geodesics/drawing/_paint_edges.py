@@ -98,12 +98,12 @@ def _measure_triangle(
         vector_operators.move_point(corners[1], corners[0], -1.0),
         vector_operators.move_point(corners[2], corners[0], -1.0),
     )
-    normal_length = numpy.sqrt(vector_operators.compute_dot(normal, normal))
+    normal_length = numpy.sqrt(vector_operators.compute_dot_product(normal, normal))
     ## a triangle without area has no plane, and its edges belong to its neighbours too
     if normal_length == 0.0:
         return numpy.inf, numpy.inf
     offset = vector_operators.move_point(point, corners[0], -1.0)
-    height = vector_operators.compute_dot(offset, normal) / normal_length
+    height = vector_operators.compute_dot_product(offset, normal) / normal_length
     plane_point = vector_operators.move_point(point, normal, -height / normal_length)
     is_inside = True
     edge_distance = numpy.inf
@@ -116,7 +116,7 @@ def _measure_triangle(
         )
         inward_direction = _compute_cross(normal, vector_operators.move_point(edge_end, edge_start, -1.0))
         edge_offset = vector_operators.move_point(plane_point, edge_start, -1.0)
-        if vector_operators.compute_dot(edge_offset, inward_direction) < 0.0:
+        if vector_operators.compute_dot_product(edge_offset, inward_direction) < 0.0:
             is_inside = False
     if is_inside:
         return abs(height), edge_distance

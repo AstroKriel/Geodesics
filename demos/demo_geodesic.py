@@ -15,7 +15,7 @@ from enum import Enum
 from pathlib import Path
 
 ## personal
-from hlidskjalf.scene_types import Box, OrbitCamera
+from hlidskjalf.scene_types import Box, OrbitalCamera
 from hlidskjalf.views import camera_info, choose_view
 from hlidskjalf.views.choose_view import Views
 from huginn import manage_log
@@ -40,7 +40,7 @@ class Problem:
     bounds: Box
     start_point: tuple[float, float, float]
     end_point: tuple[float, float, float]
-    camera: OrbitCamera
+    orbital_camera: OrbitalCamera
 
 
 ##
@@ -72,7 +72,7 @@ class Problems(Enum):
         ),
         start_point=(3.0, -3.0, -3.0),
         end_point=(-3.0, -3.0, 3.0),
-        camera=OrbitCamera(
+        orbital_camera=OrbitalCamera(
             target=(0.0, 0.0, 0.0),
             distance=9.6,
             azimuth=-0.35,
@@ -91,7 +91,7 @@ class Problems(Enum):
         ),
         start_point=(-5.0, 5.0, 5.0),
         end_point=(5.0, 5.0, -5.0),
-        camera=OrbitCamera(
+        orbital_camera=OrbitalCamera(
             target=(0.0, 0.0, 0.0),
             distance=25.0,
             azimuth=2.3,
@@ -127,14 +127,14 @@ def main() -> None:
     )
     manage_log.log_note(f"the path has a length of {geodesic.length:.3f}, and goes through {len(geodesic.points)} vertices")
     manage_log.log_task(f"showing it; view: {VIEW.value}")
-    last_camera = choose_view.show_scene(
+    last_orbital_camera = choose_view.show_scene(
         create_scene.create_geodesic_scene(
             shape_fn=problem.shape_fn,
             mesh=mesh,
             geodesic=geodesic,
-            light_azimuth=problem.camera.azimuth + LIGHT_ANGLE,
+            light_azimuth=problem.orbital_camera.azimuth + LIGHT_ANGLE,
         ),
-        camera=problem.camera,
+        orbital_camera=problem.orbital_camera,
         view=VIEW,
         output_dir=OUTPUT_DIR,
         scene_name=f"geodesic-surface={problem_name}",
@@ -143,7 +143,7 @@ def main() -> None:
     )
     if VIEW is Views.INTERACTIVE:
         manage_log.log_note("to save this view, paste these lines into the camera of the problem, and change `VIEW`:")
-        manage_log.log_return(camera_info.format_camera_lines(last_camera))
+        manage_log.log_return(camera_info.format_camera_lines(last_orbital_camera))
     else:
         manage_log.log_outcome(
             f"saved the {VIEW.value} in {OUTPUT_DIR}",

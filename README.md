@@ -45,7 +45,7 @@ import numpy
 from geodesics.drawing import create_scene
 from geodesics.meshes import create_mesh
 from geodesics.paths import find_geodesic
-from hlidskjalf.scene_types import Box, OrbitCamera
+from hlidskjalf.scene_types import Box, OrbitalCamera
 from hlidskjalf.views import render_pictures
 
 
@@ -80,7 +80,7 @@ geodesic_scene = create_scene.create_geodesic_scene(
 )
 picture = render_pictures.render_picture(
     geodesic_scene,
-    camera=OrbitCamera(
+    orbital_camera=OrbitalCamera(
         target=(0.0, 0.0, 0.0),
         distance=5.0,
         azimuth=0.0,
