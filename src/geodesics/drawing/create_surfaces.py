@@ -57,7 +57,7 @@ def create_shape_surface(
             shape_fn,
             bounds=bounds,
         ),
-        bounds=_create_ball_around_box(bounds),
+        bounding_ball=_create_ball_around_box(bounds),
         material=material,
     )
 
@@ -76,7 +76,7 @@ def create_mesh_surface(
             shape_fn,
             bounds=mesh.bounds,
         ),
-        bounds=_create_ball_around_box(mesh.bounds),
+        bounding_ball=_create_ball_around_box(mesh.bounds),
         material=material,
         color_fn=_paint_edges.compute_edge_color,
         color_params=_paint_edges.create_edge_params(
@@ -104,7 +104,7 @@ def create_path_surface(
     return Surface(
         signed_distance_fn=_estimate_distances.compute_tube_distance,
         signed_distance_params=(points, radius),
-        bounds=Ball(
+        bounding_ball=Ball(
             center=(center_x, center_y, center_z),
             radius=1.01 * (furthest_distance + radius),
         ),

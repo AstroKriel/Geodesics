@@ -95,16 +95,16 @@ def _measure_triangle(
     The curved surface bulges out from the flat triangles, so the edges are not on it. Moving the point into the plane first draws them where they would be seen from straight above.
     """
     normal = _compute_cross(
-        vector_operators.move_point(corners[1], corners[0], -1.0),
-        vector_operators.move_point(corners[2], corners[0], -1.0),
+        vector_operators.add_scaled_vector(corners[1], corners[0], -1.0),
+        vector_operators.add_scaled_vector(corners[2], corners[0], -1.0),
     )
     normal_length = numpy.sqrt(vector_operators.compute_dot_product(normal, normal))
     ## a triangle without area has no plane, and its edges belong to its neighbours too
     if normal_length == 0.0:
         return numpy.inf, numpy.inf
-    offset = vector_operators.move_point(point, corners[0], -1.0)
+    offset = vector_operators.add_scaled_vector(point, corners[0], -1.0)
     height = vector_operators.compute_dot_product(offset, normal) / normal_length
-    plane_point = vector_operators.move_point(point, normal, -height / normal_length)
+    plane_point = vector_operators.add_scaled_vector(point, normal, -height / normal_length)
     is_inside = True
     edge_distance = numpy.inf
     for corner_index in range(3):
@@ -114,8 +114,8 @@ def _measure_triangle(
             edge_distance,
             _estimate_distances.compute_segment_distance(plane_point, edge_start, edge_end),
         )
-        inward_direction = _compute_cross(normal, vector_operators.move_point(edge_end, edge_start, -1.0))
-        edge_offset = vector_operators.move_point(plane_point, edge_start, -1.0)
+        inward_direction = _compute_cross(normal, vector_operators.add_scaled_vector(edge_end, edge_start, -1.0))
+        edge_offset = vector_operators.add_scaled_vector(plane_point, edge_start, -1.0)
         if vector_operators.compute_dot_product(edge_offset, inward_direction) < 0.0:
             is_inside = False
     if is_inside:
