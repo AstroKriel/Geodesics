@@ -6,6 +6,7 @@
 
 ## stdlib
 import math
+
 from collections.abc import Callable
 
 ## third-party

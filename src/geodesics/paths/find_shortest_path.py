@@ -7,6 +7,7 @@
 ## stdlib
 import heapq
 import math
+
 from collections.abc import Sequence
 from dataclasses import dataclass
 

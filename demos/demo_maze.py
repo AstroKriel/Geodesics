@@ -11,11 +11,13 @@ Run it with `uv run demos/demo_maze.py`; the picture is saved next to it.
 
 ## stdlib
 import random
+
 from pathlib import Path
 
 ## third-party
 import matplotlib.pyplot as mpl_plot
 import numpy
+
 from numpy.typing import NDArray
 
 ## personal
