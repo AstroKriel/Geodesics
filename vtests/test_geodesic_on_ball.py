@@ -34,15 +34,7 @@ def compute_great_circle_length(
     cos_angle = float(
         numpy.dot(start_point, end_point) / (numpy.linalg.norm(start_point) * numpy.linalg.norm(end_point)),
     )
-    return float(
-        numpy.arccos(
-            numpy.clip(
-                cos_angle,
-                -1.0,
-                1.0,
-            ),
-        ),
-    )
+    return float(numpy.arccos(numpy.clip(cos_angle, -1.0, 1.0)))
 
 
 def compute_vertex_error(

@@ -99,12 +99,7 @@ def _measure_triangle(
         vector_operators.add_scaled_vector(corners[1], corners[0], -1.0),
         vector_operators.add_scaled_vector(corners[2], corners[0], -1.0),
     )
-    normal_length = numpy.sqrt(
-        vector_operators.compute_dot_product(
-            normal,
-            normal,
-        ),
-    )
+    normal_length = numpy.sqrt(vector_operators.compute_dot_product(normal, normal))
     ## a triangle without area has no plane, and its edges belong to its neighbours too
     if normal_length == 0.0:
         return numpy.inf, numpy.inf

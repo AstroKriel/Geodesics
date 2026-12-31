@@ -65,13 +65,7 @@ def create_sheet_distance_fn(
         difference_y = shape_fn(x, y + slope_offset, z) - shape_fn(x, y - slope_offset, z)
         difference_z = shape_fn(x, y, z + slope_offset) - shape_fn(x, y, z - slope_offset)
         slope = numpy.sqrt(difference_x**2 + difference_y**2 + difference_z**2) / (2.0 * slope_offset)
-        value = abs(
-            shape_fn(
-                x,
-                y,
-                z,
-            ),
-        )
+        value = abs(shape_fn(x, y, z))
         ## written without a division, because the slope can be zero
         if DISTANCE_FRACTION * value >= max_distance * slope:
             surface_distance = max_distance
@@ -126,10 +120,7 @@ def compute_tube_distance(
     """Compute the distance to a tube that joins the points with straight pieces; with one point, it is a ball."""
     last_index = points.shape[0] - 1
     nearest_distance = numpy.inf
-    for point_index in range(max(
-            last_index,
-            1,
-    ), ):
+    for point_index in range(max(last_index, 1)):
         next_index = min(point_index + 1, last_index)
         segment_distance = compute_segment_distance(
             (x, y, z),

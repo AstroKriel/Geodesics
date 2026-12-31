@@ -49,8 +49,8 @@ class TestCreateShapes(unittest.TestCase):
     ) -> None:
         period = 2.0 * math.pi / 0.5
         for shape_fn in (
-                create_shapes.create_gyroid(wavenumber=0.5),
-                create_shapes.create_tunnels(wavenumber=0.5),
+            create_shapes.create_gyroid(wavenumber=0.5),
+            create_shapes.create_tunnels(wavenumber=0.5),
         ):
             self.assertAlmostEqual(shape_fn(0.3, 1.1, 2.0), shape_fn(0.3 + period, 1.1 - period, 2.0))
             self.assertNotAlmostEqual(shape_fn(0.3, 1.1, 2.0), shape_fn(0.3 + 0.5 * period, 1.1, 2.0))

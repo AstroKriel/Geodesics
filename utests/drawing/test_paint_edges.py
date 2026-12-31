@@ -69,12 +69,7 @@ class TestPaintEdges(unittest.TestCase):
             axis=1,
         )
         is_large = areas > numpy.median(areas)
-        brightnesses = self._compute_brightnesses(
-            numpy.mean(
-                corners[is_large],
-                axis=1,
-            ),
-        )
+        brightnesses = self._compute_brightnesses(numpy.mean(corners[is_large], axis=1))
         self.assertTrue(all(_brightness == 1.0 for _brightness in brightnesses))
 
 
