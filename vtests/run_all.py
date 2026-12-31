@@ -8,6 +8,7 @@
 import subprocess
 import sys
 import time
+
 from pathlib import Path
 
 ## personal
@@ -22,11 +23,7 @@ def main() -> None:
     manage_log.set_log_file_path(log_file_path=None)
     ## find all validation tests
     validation_root = Path(__file__).parent
-    test_scripts = sorted(
-        validation_root.rglob(
-            "test_*.py",
-        ),
-    )
+    test_scripts = sorted(validation_root.rglob("test_*.py"))
     if not test_scripts:
         manage_log.log_outcome(
             "no validation tests found",
@@ -36,11 +33,7 @@ def main() -> None:
     ## run each test as a subprocess and collect results
     results: list[tuple[str, bool, float]] = []
     for script_path in test_scripts:
-        test_label = str(
-            script_path.relative_to(
-                validation_root,
-            ),
-        )
+        test_label = str(script_path.relative_to(validation_root))
         manage_log.log_task(
             f"running {test_label}",
             prepend_empty_line=True,

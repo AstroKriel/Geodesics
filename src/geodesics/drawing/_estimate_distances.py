@@ -6,6 +6,7 @@
 
 ## stdlib
 import math
+
 from collections.abc import Callable
 
 ## third-party
@@ -103,7 +104,8 @@ def compute_segment_distance(
         fraction = (offset_x * span_x + offset_y * span_y + offset_z * span_z) / squared_length
         fraction = min(max(fraction, 0.0), 1.0)
     return numpy.sqrt(
-        (offset_x - fraction * span_x)**2 + (offset_y - fraction * span_y)**2 + (offset_z - fraction * span_z)**2,
+        (offset_x - fraction * span_x)**2 + (offset_y - fraction * span_y)**2 +
+        (offset_z - fraction * span_z)**2,
     )
 
 

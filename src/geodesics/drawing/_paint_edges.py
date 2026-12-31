@@ -50,7 +50,8 @@ def create_edge_params(
         0,
         mesh.num_cells - 1,
     )
-    cell_numbers = (cell_indices[:, 0] * mesh.num_cells + cell_indices[:, 1]) * mesh.num_cells + cell_indices[:, 2]
+    cell_numbers = (cell_indices[:, 0] * mesh.num_cells +
+                    cell_indices[:, 1]) * mesh.num_cells + cell_indices[:, 2]
     triangle_order = numpy.argsort(cell_numbers, kind="stable")
     cell_starts = numpy.searchsorted(
         cell_numbers[triangle_order],
@@ -114,7 +115,10 @@ def _measure_triangle(
             edge_distance,
             _estimate_distances.compute_segment_distance(plane_point, edge_start, edge_end),
         )
-        inward_direction = _compute_cross(normal, vector_operators.add_scaled_vector(edge_end, edge_start, -1.0))
+        inward_direction = _compute_cross(
+            normal,
+            vector_operators.add_scaled_vector(edge_end, edge_start, -1.0),
+        )
         edge_offset = vector_operators.add_scaled_vector(plane_point, edge_start, -1.0)
         if vector_operators.compute_dot_product(edge_offset, inward_direction) < 0.0:
             is_inside = False

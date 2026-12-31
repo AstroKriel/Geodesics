@@ -60,7 +60,11 @@ class TestCreateShapes(unittest.TestCase):
     ) -> None:
         mandelbulb_fn = create_shapes.create_mandelbulb()
         ## a Mandelbulb of power n looks the same after each turn of 1 / (n - 1) around its poles
-        turned_value = mandelbulb_fn(1.3 * math.cos(2.0 * math.pi / 7.0), 1.3 * math.sin(2.0 * math.pi / 7.0), 0.2)
+        turned_value = mandelbulb_fn(
+            1.3 * math.cos(2.0 * math.pi / 7.0),
+            1.3 * math.sin(2.0 * math.pi / 7.0),
+            0.2,
+        )
         self.assertAlmostEqual(mandelbulb_fn(1.3, 0.0, 0.2), turned_value)
 
 

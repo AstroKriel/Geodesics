@@ -59,7 +59,11 @@ class TestCreateScene(unittest.TestCase):
         )
         ray_origin = numpy.array([0.0, -6.0, 0.0])
         ray_directions = ray_targets - ray_origin
-        ray_directions /= numpy.linalg.norm(ray_directions, axis=1, keepdims=True)
+        ray_directions /= numpy.linalg.norm(
+            ray_directions,
+            axis=1,
+            keepdims=True,
+        )
         start_color, end_color, path_color, surface_color, backdrop_color = scene.compute_ray_colors(
             ray_origin=ray_origin,
             ray_directions=ray_directions,

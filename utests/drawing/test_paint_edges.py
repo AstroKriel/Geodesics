@@ -46,7 +46,11 @@ class TestPaintEdges(unittest.TestCase):
         points: numpy.ndarray,
     ) -> list[float]:
         """Compute the brightness at points on the flat triangles, after moving them out to the ball."""
-        surface_points = points / numpy.linalg.norm(points, axis=1, keepdims=True)
+        surface_points = points / numpy.linalg.norm(
+            points,
+            axis=1,
+            keepdims=True,
+        )
         return [_paint_edges.compute_edge_color(*_point, *self.edge_params)[0] for _point in surface_points]
 
     def test_middles_of_edges_are_dark(
