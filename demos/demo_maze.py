@@ -55,9 +55,10 @@ def generate_maze() -> NDArray[numpy.bool_]:
     while visited_rooms:
         room_x, room_y = visited_rooms[-1]
         open_steps = [
-            (_step_x, _step_y) for _step_x, _step_y in STEPS
-            if 0 <= room_x + _step_x < NUM_ROOMS_X and 0 <= room_y + _step_y < NUM_ROOMS_Y
-            and not is_open[2 * (room_x + _step_x) + 1, 2 * (room_y + _step_y) + 1]
+            (_step_x, _step_y)
+            for _step_x, _step_y in STEPS
+            if 0 <= room_x + _step_x < NUM_ROOMS_X and 0 <= room_y +
+            _step_y < NUM_ROOMS_Y and not is_open[2 * (room_x + _step_x) + 1, 2 * (room_y + _step_y) + 1]
         ]
         if not open_steps:
             visited_rooms.pop()
@@ -77,9 +78,11 @@ def find_open_neighbors(
     index_by_cell = {_cell: _cell_index for _cell_index, _cell in enumerate(open_cells)}
     return [
         [
-            index_by_cell[(cell_x + _step_x, cell_y + _step_y)] for _step_x, _step_y in STEPS
+            index_by_cell[(cell_x + _step_x, cell_y + _step_y)]
+            for _step_x, _step_y in STEPS
             if (cell_x + _step_x, cell_y + _step_y) in index_by_cell
-        ] for cell_x, cell_y in open_cells
+        ]
+        for cell_x, cell_y in open_cells
     ]
 
 

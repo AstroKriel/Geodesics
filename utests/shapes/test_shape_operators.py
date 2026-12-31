@@ -40,7 +40,7 @@ class TestShapeOperators_Combining(unittest.TestCase):
             (
                 "intersect",
                 shape_operators.intersect_shapes(self.box_fn, self.ball_fn),
-                (in_both,),
+                (in_both, ),
                 (only_in_box, only_in_ball),
             ),
             (
@@ -49,7 +49,7 @@ class TestShapeOperators_Combining(unittest.TestCase):
                     self.box_fn,
                     cutter_fn=self.ball_fn,
                 ),
-                (only_in_box,),
+                (only_in_box, ),
                 (only_in_ball, in_both),
             ),
         ):

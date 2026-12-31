@@ -94,7 +94,10 @@ def find_shortest_path(
         for neighbor_index in neighbors[node_index]:
             if neighbor_index in finished_indices:
                 continue
-            length_so_far = lengths_so_far[node_index] + math.dist(positions[node_index], positions[neighbor_index])
+            length_so_far = lengths_so_far[node_index] + math.dist(
+                positions[node_index],
+                positions[neighbor_index],
+            )
             if length_so_far < lengths_so_far.get(neighbor_index, math.inf):
                 lengths_so_far[neighbor_index] = length_so_far
                 previous_indices[neighbor_index] = node_index

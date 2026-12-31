@@ -31,8 +31,18 @@ def compute_great_circle_length(
     end_point: FloatArray,
 ) -> float:
     """Compute the length of the shortest path between two points on a ball of radius 1."""
-    cos_angle = float(numpy.dot(start_point, end_point) / (numpy.linalg.norm(start_point) * numpy.linalg.norm(end_point)))
-    return float(numpy.arccos(numpy.clip(cos_angle, -1.0, 1.0)))
+    cos_angle = float(
+        numpy.dot(start_point, end_point) / (numpy.linalg.norm(start_point) * numpy.linalg.norm(end_point)),
+    )
+    return float(
+        numpy.arccos(
+            numpy.clip(
+                cos_angle,
+                -1.0,
+                1.0,
+            ),
+        ),
+    )
 
 
 def compute_vertex_error(
@@ -73,7 +83,11 @@ class TestGeodesicOnBall:
         length_ratios: list[float] = []
         while len(length_ratios) < self.num_paths:
             directions = random_generator.standard_normal((2, 3))
-            directions /= numpy.linalg.norm(directions, axis=1, keepdims=True)
+            directions /= numpy.linalg.norm(
+                directions,
+                axis=1,
+                keepdims=True,
+            )
             if numpy.linalg.norm(directions[1] - directions[0]) < 1.0:
                 continue
             (start_x, start_y, start_z), (end_x, end_y, end_z) = directions.tolist()
@@ -103,12 +117,20 @@ class TestGeodesicOnBall:
             layout="constrained",
         )
         error_ax.loglog(self.cell_counts, vertex_errors, "o-", label="measured")
-        reference_errors = [vertex_errors[0] * (self.cell_counts[0] / _count)**2 for _count in self.cell_counts]
+        reference_errors = [
+            vertex_errors[0] * (self.cell_counts[0] / _count)**2 for _count in self.cell_counts
+        ]
         error_ax.loglog(self.cell_counts, reference_errors, "k--", label="second order")
         error_ax.set_ylabel("RMS distance from the vertices to the ball")
         error_ax.legend()
         for num_cells, length_ratios in zip(self.cell_counts, ratios_by_count, strict=True):
-            length_ax.semilogx([num_cells] * len(length_ratios), length_ratios, "o", color="C0", alpha=0.3)
+            length_ax.semilogx(
+                [num_cells] * len(length_ratios),
+                length_ratios,
+                "o",
+                color="C0",
+                alpha=0.3,
+            )
         length_ax.semilogx(
             self.cell_counts,
             [float(numpy.mean(_length_ratios)) for _length_ratios in ratios_by_count],
@@ -116,7 +138,12 @@ class TestGeodesicOnBall:
             color="C1",
             label="mean",
         )
-        length_ax.axhline(1.0, color="k", linestyle="--", label="great circle")
+        length_ax.axhline(
+            1.0,
+            color="k",
+            linestyle="--",
+            label="great circle",
+        )
         length_ax.set_ylabel("length of the path / great circle")
         length_ax.legend()
         for ax in (error_ax, length_ax):
@@ -148,8 +175,12 @@ class TestGeodesicOnBall:
         order_error = abs(measured_order - self.expected_order)
         assert order_error < self.order_tolerance, f"expected order {self.expected_order}; got {measured_order:.3f}."
         for num_cells, length_ratios in zip(self.cell_counts, ratios_by_count, strict=True):
-            assert min(length_ratios) > self.min_length_ratio, f"{num_cells} cells: got a ratio of {min(length_ratios):.3f}."
-            assert max(length_ratios) < self.max_length_ratio, f"{num_cells} cells: got a ratio of {max(length_ratios):.3f}."
+            assert min(
+                length_ratios,
+            ) > self.min_length_ratio, f"{num_cells} cells: got a ratio of {min(length_ratios):.3f}."
+            assert max(
+                length_ratios,
+            ) < self.max_length_ratio, f"{num_cells} cells: got a ratio of {max(length_ratios):.3f}."
             mean_length_ratio = float(numpy.mean(length_ratios))
             assert mean_length_ratio < self.max_mean_length_ratio, f"{num_cells} cells: got a mean of {mean_length_ratio:.3f}."
 

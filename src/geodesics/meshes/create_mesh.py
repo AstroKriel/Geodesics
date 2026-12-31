@@ -91,7 +91,9 @@ def create_mesh(
     )
     ## marching cubes measures in cells, starting from the lower corner
     box_widths = numpy.subtract(bounds.upper_corner, bounds.lower_corner)
-    vertices = numpy.asarray(bounds.lower_corner) + grid_vertices.astype(numpy.float64) * box_widths / num_cells
+    vertices = numpy.asarray(
+        bounds.lower_corner,
+    ) + grid_vertices.astype(numpy.float64) * box_widths / num_cells
     return Mesh(
         vertices=vertices,
         triangles=triangles.astype(numpy.int64),

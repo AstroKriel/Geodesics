@@ -99,7 +99,14 @@ def create_path_surface(
 ) -> Surface:
     """Create a tube that joins the points with straight pieces, or a ball when there is only one; `points` has shape (num_points, 3)."""
     center = 0.5 * (numpy.min(points, axis=0) + numpy.max(points, axis=0))
-    furthest_distance = float(numpy.max(numpy.linalg.norm(points - center, axis=1)))
+    furthest_distance = float(
+        numpy.max(
+            numpy.linalg.norm(
+                points - center,
+                axis=1,
+            ),
+        ),
+    )
     center_x, center_y, center_z = center.tolist()
     return Surface(
         signed_distance_fn=_estimate_distances.compute_tube_distance,

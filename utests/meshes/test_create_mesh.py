@@ -74,7 +74,9 @@ class TestCreateMesh(unittest.TestCase):
     ) -> None:
         with self.assertRaisesRegex(TypeError, "numba.njit"):
             create_mesh.create_mesh(
-                lambda _x, _y, _z: _x,
+                lambda _x,
+                _y,
+                _z: _x,
                 bounds=Box(
                     lower_corner=(-1.0, -1.0, -1.0),
                     upper_corner=(1.0, 1.0, 1.0),

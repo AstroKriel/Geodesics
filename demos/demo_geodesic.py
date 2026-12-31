@@ -125,7 +125,9 @@ def main() -> None:
         start_point=problem.start_point,
         end_point=problem.end_point,
     )
-    manage_log.log_note(f"the path has a length of {geodesic.length:.3f}, and goes through {len(geodesic.points)} vertices")
+    manage_log.log_note(
+        f"the path has a length of {geodesic.length:.3f}, and goes through {len(geodesic.points)} vertices",
+    )
     manage_log.log_task(f"showing it; view: {VIEW.value}")
     last_orbital_camera = choose_view.show_scene(
         create_scene.create_geodesic_scene(
@@ -142,7 +144,9 @@ def main() -> None:
         show_camera_info=SHOW_CAMERA_INFO,
     )
     if VIEW is Views.INTERACTIVE:
-        manage_log.log_note("to save this view, paste these lines into the camera of the problem, and change `VIEW`:")
+        manage_log.log_note(
+            "to save this view, paste these lines into the camera of the problem, and change `VIEW`:",
+        )
         manage_log.log_return(camera_info.format_camera_lines(last_orbital_camera))
     else:
         manage_log.log_outcome(
