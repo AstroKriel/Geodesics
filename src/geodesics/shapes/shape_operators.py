@@ -139,11 +139,7 @@ def rotate_shape(
         y: float,
         z: float,
     ) -> float:
-        return shape_fn(
-            xx * x + xy * y + xz * z,
-            yx * x + yy * y + yz * z,
-            zx * x + zy * y + zz * z,
-        )
+        return shape_fn(xx * x + xy * y + xz * z, yx * x + yy * y + yz * z, zx * x + zy * y + zz * z)
 
     return rotated_fn
 

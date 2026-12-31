@@ -45,10 +45,7 @@ class TestShapeOperators_Combining(unittest.TestCase):
             ),
             (
                 "cut",
-                shape_operators.cut_shape(
-                    self.box_fn,
-                    cutter_fn=self.ball_fn,
-                ),
+                shape_operators.cut_shape(self.box_fn, cutter_fn=self.ball_fn),
                 (only_in_box, ),
                 (only_in_ball, in_both),
             ),
@@ -79,10 +76,7 @@ class TestShapeOperators_Placing(unittest.TestCase):
     def test_moving_twice_adds_up_without_mirroring(
         self,
     ) -> None:
-        moved_fn = shape_operators.move_shape(
-            self.marker_fn,
-            offset=(5.0, 0.0, -1.0),
-        )
+        moved_fn = shape_operators.move_shape(self.marker_fn, offset=(5.0, 0.0, -1.0))
         self.assertLess(moved_fn(6.0, 2.0, 2.0), 0.0)
 
     def test_quarter_turn_is_anticlockwise(

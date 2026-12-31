@@ -30,10 +30,7 @@ class TestCreateMesh(unittest.TestCase):
         ## off-centre in a box with unequal sides, so that mixed-up axes or units would show
         center = (0.5, -1.0, 2.0)
         mesh = create_mesh.create_mesh(
-            shape_operators.move_shape(
-                create_shapes.create_ball(radius=0.4),
-                offset=center,
-            ),
+            shape_operators.move_shape(create_shapes.create_ball(radius=0.4), offset=center),
             bounds=Box(
                 lower_corner=(0.0, -2.0, 0.0),
                 upper_corner=(1.0, 0.0, 3.0),

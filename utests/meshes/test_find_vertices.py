@@ -52,10 +52,7 @@ class TestFindVertices(unittest.TestCase):
     def test_nearest_vertex(
         self,
     ) -> None:
-        nearest_index = find_vertices.find_nearest_vertex(
-            MESH,
-            point=(0.9, 0.7, 2.0),
-        )
+        nearest_index = find_vertices.find_nearest_vertex(MESH, point=(0.9, 0.7, 2.0))
         self.assertEqual(nearest_index, 2)
 
     def test_neighbors_share_an_edge(
