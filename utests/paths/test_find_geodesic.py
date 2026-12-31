@@ -88,14 +88,8 @@ class TestFindGeodesic(unittest.TestCase):
         ball_fn = create_shapes.create_ball(radius=0.5)
         mesh = create_mesh.create_mesh(
             shape_operators.join_shapes(
-                shape_operators.move_shape(
-                    ball_fn,
-                    offset=(-1.0, 0.0, 0.0),
-                ),
-                shape_operators.move_shape(
-                    ball_fn,
-                    offset=(1.0, 0.0, 0.0),
-                ),
+                shape_operators.move_shape(ball_fn, offset=(-1.0, 0.0, 0.0)),
+                shape_operators.move_shape(ball_fn, offset=(1.0, 0.0, 0.0)),
             ),
             bounds=Box(
                 lower_corner=(-2.0, -2.0, -2.0),

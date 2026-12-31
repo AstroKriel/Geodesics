@@ -36,10 +36,7 @@ class TestPaintEdges(unittest.TestCase):
             ),
             num_cells=11,
         )
-        self.edge_params = _paint_edges.create_edge_params(
-            self.mesh,
-            line_width=0.01,
-        )
+        self.edge_params = _paint_edges.create_edge_params(self.mesh, line_width=0.01)
 
     def _compute_brightnesses(
         self,

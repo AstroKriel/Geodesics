@@ -53,10 +53,7 @@ def create_shape_surface(
     """Create the part of a surface that lies in `bounds`, to be drawn by `hlidskjalf`."""
     shape_types.ensure_shape_fn_is_compiled(shape_fn)
     return Surface(
-        signed_distance_fn=_estimate_distances.create_sheet_distance_fn(
-            shape_fn,
-            bounds=bounds,
-        ),
+        signed_distance_fn=_estimate_distances.create_sheet_distance_fn(shape_fn, bounds=bounds),
         bounding_ball=_create_ball_around_box(bounds),
         material=material,
     )
@@ -72,17 +69,11 @@ def create_mesh_surface(
     """Create the part of a surface that a mesh covers, with the edges of the mesh drawn on it; `mesh` must be made from `shape_fn`."""
     shape_types.ensure_shape_fn_is_compiled(shape_fn)
     return Surface(
-        signed_distance_fn=_estimate_distances.create_sheet_distance_fn(
-            shape_fn,
-            bounds=mesh.bounds,
-        ),
+        signed_distance_fn=_estimate_distances.create_sheet_distance_fn(shape_fn, bounds=mesh.bounds),
         bounding_ball=_create_ball_around_box(mesh.bounds),
         material=material,
         color_fn=_paint_edges.compute_edge_color,
-        color_params=_paint_edges.create_edge_params(
-            mesh,
-            line_width=line_width,
-        ),
+        color_params=_paint_edges.create_edge_params(mesh, line_width=line_width),
     )
 
 

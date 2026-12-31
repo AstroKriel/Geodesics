@@ -38,11 +38,11 @@ def _sample_shape(
     for x_index in numba.prange(x_positions.shape[0]):
         for y_index in range(y_positions.shape[0]):
             for z_index in range(z_positions.shape[0]):
-                values[x_index, y_index, z_index] = shape_fn(
-                    x_positions[x_index],
-                    y_positions[y_index],
-                    z_positions[z_index],
-                )
+                values[
+                    x_index,
+                    y_index,
+                    z_index,
+                ] = shape_fn(x_positions[x_index], y_positions[y_index], z_positions[z_index])
     return values
 
 
@@ -86,10 +86,7 @@ def create_mesh(
         values=values,
         bounds=bounds,
     )
-    grid_vertices, triangles, _, _ = measure.marching_cubes(
-        values,
-        level=0.0,
-    )
+    grid_vertices, triangles, _, _ = measure.marching_cubes(values, level=0.0)
     ## marching cubes measures in cells, starting from the lower corner
     box_widths = numpy.subtract(bounds.upper_corner, bounds.lower_corner)
     vertices = numpy.asarray(

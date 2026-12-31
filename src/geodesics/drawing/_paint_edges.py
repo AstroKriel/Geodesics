@@ -53,10 +53,7 @@ def create_edge_params(
     cell_numbers = (cell_indices[:, 0] * mesh.num_cells +
                     cell_indices[:, 1]) * mesh.num_cells + cell_indices[:, 2]
     triangle_order = numpy.argsort(cell_numbers, kind="stable")
-    cell_starts = numpy.searchsorted(
-        cell_numbers[triangle_order],
-        numpy.arange(mesh.num_cells**3 + 1),
-    )
+    cell_starts = numpy.searchsorted(cell_numbers[triangle_order], numpy.arange(mesh.num_cells**3 + 1))
     return (
         mesh.vertices,
         mesh.triangles[triangle_order],

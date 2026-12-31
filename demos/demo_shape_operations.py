@@ -58,10 +58,7 @@ def create_combined_shapes() -> list[ShapeFn]:
     """Create the five shapes, each around the origin."""
     box = create_shapes.create_box(half_width=1.0)
     ball = create_shapes.create_ball(radius=1.0)
-    box_without_ball = shape_operators.cut_shape(
-        box,
-        cutter_fn=create_shapes.create_ball(radius=1.25),
-    )
+    box_without_ball = shape_operators.cut_shape(box, cutter_fn=create_shapes.create_ball(radius=1.25))
     turned_box = shape_operators.rotate_shape(
         shape_operators.rotate_shape(
             box,
@@ -73,20 +70,11 @@ def create_combined_shapes() -> list[ShapeFn]:
     )
     box_on_ball = shape_operators.join_shapes(
         ball,
-        shape_operators.move_shape(
-            turned_box,
-            offset=(0.0, 0.0, 2.0),
-        ),
+        shape_operators.move_shape(turned_box, offset=(0.0, 0.0, 2.0)),
     )
     two_balls = shape_operators.join_shapes(
-        shape_operators.move_shape(
-            ball,
-            offset=(-0.8, 0.0, 0.0),
-        ),
-        shape_operators.move_shape(
-            ball,
-            offset=(0.8, 0.0, 0.0),
-        ),
+        shape_operators.move_shape(ball, offset=(-0.8, 0.0, 0.0)),
+        shape_operators.move_shape(ball, offset=(0.8, 0.0, 0.0)),
     )
     box_inside_balls = shape_operators.intersect_shapes(box, two_balls)
     return [box, ball, box_without_ball, box_on_ball, box_inside_balls]
@@ -100,10 +88,7 @@ def create_row_scene() -> SurfaceScene:
         offset_x = SHAPE_SPACING * (shape_index - 0.5 * (len(shape_fns) - 1))
         surfaces.append(
             create_surfaces.create_shape_surface(
-                shape_operators.move_shape(
-                    shape_fn,
-                    offset=(offset_x, 0.0, 0.0),
-                ),
+                shape_operators.move_shape(shape_fn, offset=(offset_x, 0.0, 0.0)),
                 bounds=Box(
                     lower_corner=(offset_x - 1.8, -1.8, -1.2),
                     upper_corner=(offset_x + 1.8, 1.8, 3.8),

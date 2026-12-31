@@ -54,14 +54,8 @@ def find_geodesic(
     shortest_path = find_shortest_path.find_shortest_path(
         positions=mesh.vertices.tolist(),
         neighbors=find_vertices.find_neighbors(mesh),
-        start_index=find_vertices.find_nearest_vertex(
-            mesh,
-            point=start_point,
-        ),
-        end_index=find_vertices.find_nearest_vertex(
-            mesh,
-            point=end_point,
-        ),
+        start_index=find_vertices.find_nearest_vertex(mesh, point=start_point),
+        end_index=find_vertices.find_nearest_vertex(mesh, point=end_point),
     )
     if shortest_path is None:
         raise ValueError(
