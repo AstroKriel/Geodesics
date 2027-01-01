@@ -129,7 +129,7 @@ def save_figure(
 
 def main() -> None:
     manage_log.set_log_file_path(log_file_path=None)
-    manage_log.log_task("solving a maze")
+    manage_log.log_task("solving maze")
     is_open = generate_maze()
     open_cells = [(int(_cell_x), int(_cell_y)) for _cell_x, _cell_y in numpy.argwhere(is_open)]
     shortest_path = find_shortest_path.find_shortest_path(
@@ -147,8 +147,12 @@ def main() -> None:
         figure_path=figure_path,
     )
     manage_log.log_outcome(
-        f"solved in {shortest_path.length:.0f} steps; saved {figure_path}",
+        "solved maze",
         status=manage_log.OutcomeStatus.SUCCESS,
+        items={
+            "steps": f"{shortest_path.length:.0f}",
+            "file": figure_path,
+        },
     )
 
 
