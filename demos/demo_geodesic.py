@@ -16,7 +16,11 @@ from pathlib import Path
 
 ## personal
 from hlidskjalf.scene_types import Box, OrbitalCamera
-from hlidskjalf.views import camera_info, choose_view
+from hlidskjalf.views import (
+    camera_info,
+    choose_view,
+    window_controls,
+)
 from hlidskjalf.views.choose_view import Views
 from huginn import manage_log
 
@@ -114,7 +118,9 @@ def main() -> None:
     manage_log.set_log_file_path(log_file_path=None)
     problem = PROBLEM.value
     problem_name = PROBLEM.name.lower()
-    manage_log.log_task(f"finding a geodesic; surface: {problem_name}")
+    surface_name = problem_name.replace("_", " ")
+    scene_name = f"geodesic-surface={problem_name}"
+    manage_log.log_task(f"finding geodesic: {surface_name}")
     mesh = create_mesh.create_mesh(
         problem.shape_fn,
         bounds=problem.bounds,
@@ -125,10 +131,20 @@ def main() -> None:
         start_point=problem.start_point,
         end_point=problem.end_point,
     )
-    manage_log.log_note(
-        f"the path has a length of {geodesic.length:.3f}, and goes through {len(geodesic.points)} vertices",
+    manage_log.log_outcome(
+        f"found geodesic: {surface_name}",
+        status=manage_log.OutcomeStatus.SUCCESS,
+        items={
+            "length": f"{geodesic.length:.3f}",
+            "vertices": len(geodesic.points),
+        },
     )
-    manage_log.log_task(f"showing it; view: {VIEW.value}")
+    if VIEW is Views.INTERACTIVE:
+        manage_log.log_task("opening window: geodesic")
+        manage_log.log_note("controls", items=window_controls.describe_controls())
+        manage_log.log_note("window is black while the rendering code compiles")
+    else:
+        manage_log.log_task(f"rendering {VIEW.value}: geodesic")
     last_orbital_camera = choose_view.show_scene(
         create_scene.create_geodesic_scene(
             shape_fn=problem.shape_fn,
@@ -139,19 +155,27 @@ def main() -> None:
         orbital_camera=problem.orbital_camera,
         view=VIEW,
         output_dir=OUTPUT_DIR,
-        scene_name=f"geodesic-surface={problem_name}",
+        scene_name=scene_name,
         num_passes=NUM_PASSES,
         show_camera_info=SHOW_CAMERA_INFO,
     )
     if VIEW is Views.INTERACTIVE:
+        manage_log.log_outcome("window closed", status=manage_log.OutcomeStatus.SUCCESS)
         manage_log.log_note(
-            "to save this view, paste these lines into the camera of the problem, and change `VIEW`:",
+            "to save this view, change `VIEW` and paste these lines into the camera of the problem",
         )
         manage_log.log_return(camera_info.format_camera_lines(last_orbital_camera))
     else:
         manage_log.log_outcome(
-            f"saved the {VIEW.value} in {OUTPUT_DIR}",
+            f"rendered {VIEW.value}: geodesic",
             status=manage_log.OutcomeStatus.SUCCESS,
+            items={
+                "file": choose_view.create_view_path(
+                    view=VIEW,
+                    output_dir=OUTPUT_DIR,
+                    scene_name=scene_name,
+                ),
+            },
         )
 
 

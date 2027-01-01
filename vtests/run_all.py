@@ -45,7 +45,7 @@ def main() -> None:
             manage_log.log_outcome(
                 f"{test_label} passed",
                 status=manage_log.OutcomeStatus.SUCCESS,
-                items={"elapsed": f"{elapsed_time:.2f}s"},
+                items={"elapsed": f"{elapsed_time:.2f} seconds"},
             )
         else:
             test_output = (test.stdout + test.stderr).strip()
@@ -55,7 +55,7 @@ def main() -> None:
                 f"{test_label} failed",
                 status=manage_log.OutcomeStatus.FAILURE,
                 items={
-                    "elapsed": f"{elapsed_time:.2f}s",
+                    "elapsed": f"{elapsed_time:.2f} seconds",
                     "test_output": test_output[:500],
                 },
             )
@@ -66,11 +66,11 @@ def main() -> None:
     result_by_test: dict[str, str] = {}
     for (test_label, test_passed, elapsed_time) in results:
         if test_passed:
-            result_by_test[test_label] = f"pass ({elapsed_time:.2f}s)"
+            result_by_test[test_label] = f"pass ({elapsed_time:.2f} seconds)"
         else:
-            result_by_test[test_label] = f"FAIL ({elapsed_time:.2f}s)"
+            result_by_test[test_label] = f"FAIL ({elapsed_time:.2f} seconds)"
     manage_log.log_note(
-        f"{num_tests_passed}/{total_tests} validation tests passed in {total_elapsed_time:.2f}s.",
+        f"{num_tests_passed} of {total_tests} validation tests passed ({total_elapsed_time:.2f} seconds)",
         items=result_by_test,
         prepend_empty_line=True,
     )

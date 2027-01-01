@@ -17,7 +17,7 @@ from hlidskjalf.scene_types import Box, OrbitalCamera
 from hlidskjalf.scenes.surfaces.light_types import LightSource
 from hlidskjalf.scenes.surfaces.surface_scene import SurfaceScene
 from hlidskjalf.scenes.surfaces.surface_types import Surface
-from hlidskjalf.views import choose_view
+from hlidskjalf.views import choose_view, window_controls
 from hlidskjalf.views.choose_view import Views
 from huginn import manage_log
 
@@ -118,7 +118,12 @@ def create_row_scene() -> SurfaceScene:
 
 def main() -> None:
     manage_log.set_log_file_path(log_file_path=None)
-    manage_log.log_task(f"showing combined shapes; view: {VIEW.value}")
+    if VIEW is Views.INTERACTIVE:
+        manage_log.log_task("opening window: combined shapes")
+        manage_log.log_note("controls", items=window_controls.describe_controls())
+        manage_log.log_note("window is black while the rendering code compiles")
+    else:
+        manage_log.log_task(f"rendering {VIEW.value}: combined shapes")
     choose_view.show_scene(
         create_row_scene(),
         orbital_camera=ORBITAL_CAMERA,
@@ -127,10 +132,20 @@ def main() -> None:
         scene_name="shape_operations",
         num_passes=NUM_PASSES,
     )
-    if VIEW is not Views.INTERACTIVE:
+    if VIEW is Views.INTERACTIVE:
+        manage_log.log_outcome("window closed", status=manage_log.OutcomeStatus.SUCCESS)
+    else:
         manage_log.log_outcome(
-            f"saved the {VIEW.value} in {OUTPUT_DIR}",
+            f"rendered {VIEW.value}: combined shapes",
             status=manage_log.OutcomeStatus.SUCCESS,
+            items={
+                "file":
+                choose_view.create_view_path(
+                    view=VIEW,
+                    output_dir=OUTPUT_DIR,
+                    scene_name="shape_operations",
+                ),
+            },
         )
 
 
