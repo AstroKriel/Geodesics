@@ -31,7 +31,7 @@ uv sync
 uv run demos/demo_geodesic.py
 ```
 
-This finds a path across Goursat's tangle, and opens it in a window. Drag to rotate, drag with the right button or use the arrow keys to pan, scroll to zoom, press R to go back to the first view, and press escape to stop. The window can be resized without drawing more pixels. To save a picture instead, change `VIEW` in the script; `PROBLEM` switches to a gyroid.
+This finds a path across Goursat's tangle, and opens it in a window. Drag to rotate, drag with the right button or use the arrow keys to pan, scroll to zoom, press R to go back to the first view, press P to show or hide performance stats, and press escape to stop. The window can be resized without drawing more pixels. To save a picture instead, change `VIEW` in the script; `PROBLEM` switches to a gyroid.
 
 ### Using your own surface
 
